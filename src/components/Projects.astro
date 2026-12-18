@@ -9,15 +9,24 @@ const projects = [
     title: "Versus Highlight",
     description:
       lang === "en"
-        ? "Web application that allows creating a thumbnail for social media (Oriented to fighting games), with a small internal editor to create the perfect image"
-        : "Aplicacion web que permite crear una miniatura para redes sociales (Orientado a juegos de peleas), con un pequeño editor interno para crear la imagen perfecta",
+        ? "Web application for fighting game content creators to generate 1920x1080 social media thumbnails for SF6, Tekken 8, Guilty Gear Strive, and 2XKO, with an interactive editor and custom PNG support."
+        : "Aplicación web para creadores de juegos de lucha que permite generar miniaturas 1920x1080 para SF6, Tekken 8, Guilty Gear Strive y 2XKO, con editor interactivo y soporte para imágenes personalizadas.",
     image: "/img/versuspr.png",
     url: "https://versushighligts-main.vercel.app/",
     repo: "https://github.com/Alvaro099/versushighligts-main",
-    technologies: ["Python", "Flask", "Jinja2", "Javascript", "HTML", "CSS"],
+    technologies: [
+      "Python",
+      "Flask",
+      "Pillow",
+      "Jinja2",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Vercel",
+    ],
   },
   {
-    title: "Portfolio Esports - Basado en Persona 3",
+    title: "Portfolio Esports",
     description:
       lang === "en"
         ? "Web portfolio about my career as a commentator in the esports world, with a design inspired by the video game Persona 3"
@@ -47,6 +56,54 @@ const projects = [
       "html2canvas",
     ],
   },
+  {
+    title: "Valquiria Esports - Wrapped 2026",
+    description:
+      lang === "en"
+        ? "Web application that displays Valquiria Esports community statistics and exports player data as a Spotify Wrapped-style image for sharing on social media."
+        : "Pagina web que muestra las estadisticas de la comunidad de Valquiria Esports, ademas de exportar los datos de los jugadores en una imagen al estilo Wrapped de Spotify para compartir en redes sociales.",
+    image: "/img/valquiwrappedpr.png",
+    url: "https://valquiwrapped2026.vercel.app/",
+    repo: "https://github.com/Alvaro099/valquiwrapped2026",
+    technologies: [],
+  },
+  {
+    title: "Stream Control - C#",
+    description:
+      lang === "en"
+        ? "Windows desktop application (WPF / .NET 8) to manage and automate tournament scoreboards, Top 8 brackets, and caster info in real time for OBS Studio HTML5/Canvas overlays, with Start.gg GraphQL integration."
+        : "Aplicación de escritorio para Windows (WPF / .NET 8) para gestionar y automatizar marcadores, brackets de Top 8 y datos de comentaristas en tiempo real para overlays de OBS Studio (HTML5 + Canvas), con integración a Start.gg.",
+    image: "",
+    url: "",
+    repo: "https://github.com/Alvaro099/streamcontrolcsharp",
+    technologies: [
+      "C#",
+      ".NET 8",
+      "WPF",
+      "JavaScript",
+      "HTML",
+      "Canvas",
+      "Start.gg API",
+    ],
+  },
+  {
+    title: "Fork de fgc-open-scorebars",
+    description:
+      lang === "en"
+        ? "Zero-dependency local OBS broadcast suite for fighting game tournaments (Tekken 8, SF6, SSBU, 2XKO) with customizable scorebars, VS splash, Top 8 results, Overlay Studio, and Start.gg / Challonge sync."
+        : "Suite de transmisión local para OBS sin dependencias orientada a torneos de fighting games (Tekken 8, SF6, SSBU, 2XKO), con scorebars personalizables, VS splash, resultados Top 8, Overlay Studio y sincronización con Start.gg / Challonge.",
+    image: "/img/scorebarspr.png",
+    url: "",
+    repo: "https://github.com/Alvaro099/fgc-open-scorebars",
+    technologies: [
+      "Node.js",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "OBS Studio",
+      "Start.gg API",
+    ],
+  },
 ];
 ---
 
@@ -68,7 +125,7 @@ const projects = [
             <div class="group bg-white border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300 hover:border-primary shadow-sm flex flex-col">
               <a
                 class="aspect-video w-full overflow-hidden bg-gray-200"
-                href={project.url}
+                href={project.url || project.repo}
                 target="_blank"
                 rel="noopener nofollow"
               >
@@ -93,23 +150,25 @@ const projects = [
                   {project.description}
                 </p>
                 <div class="flex gap-2 justify-start mt-auto">
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    class="text-white px-4 py-2 rounded-3xl main-btn flex items-center overflow-hidden"
-                    style="--custom-border-color: rgba(255, 255, 255, 0.3)"
-                  >
-                    <svg width="1em" height="1em" class="flex-shrink-0 mr-2">
-                      <symbol id="new-window" viewBox="0 0 24 24">
-                        <path
-                          fill="White"
-                          d="M10 6v2H5v11h11v-5h2v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm11-3v8h-2V6.413l-7.793 7.794-1.414-1.414L17.585 5H13V3z"
-                        />
-                      </symbol>
-                      <use href="#new-window" />
-                    </svg>
-                    <span class="text-white">{t.projects.viewProject}</span>
-                  </a>
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      class="text-white px-4 py-2 rounded-3xl main-btn flex items-center overflow-hidden"
+                      style="--custom-border-color: rgba(255, 255, 255, 0.3)"
+                    >
+                      <svg width="1em" height="1em" class="flex-shrink-0 mr-2">
+                        <symbol id="new-window" viewBox="0 0 24 24">
+                          <path
+                            fill="White"
+                            d="M10 6v2H5v11h11v-5h2v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm11-3v8h-2V6.413l-7.793 7.794-1.414-1.414L17.585 5H13V3z"
+                          />
+                        </symbol>
+                        <use href="#new-window" />
+                      </svg>
+                      <span class="text-white">{t.projects.viewProject}</span>
+                    </a>
+                  )}
                   {project.repo && (
                     <a
                       href={project.repo}
